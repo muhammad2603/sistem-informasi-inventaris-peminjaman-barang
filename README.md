@@ -11,3 +11,7 @@ Aplikasi SiJARANG tidak hanya menyediakan halaman dashboard untuk pengelolaan ba
 ## Stack & Technology
 - React v19.3: Front-End
 - CodeIgniter v4.7.6: Back-End
+
+## Lisensi
+
+Proyek ini bernaung diatas lisensi MIT. Artinya dibebaskan untuk memodifikasi, penggunaan komersial, mendistribusikannya, ataupun menggunakannya sebagai pembelajaran atau keperluan pribadi. Dengan catatan nama pemilik tidak boleh diganti difile LICENSE.
