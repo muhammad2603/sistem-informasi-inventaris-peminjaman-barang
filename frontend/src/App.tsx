@@ -1,8 +1,18 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import LoginPage from "./pages/LoginPage";
+
 function App() {
   return (
-    <>
-    <h1 className="text-red-600 font-semibold italic">Hello, start your App!</h1>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        {/*
+          Route dibawah digunakan untuk fallback jika url yang diakses pengguna tidak ditemukan.
+          Browser otomatis akan dialihkan ke-url /login, jika halaman diroute / ada, sesuaikan route dibawah untuk mengarahkan ke view terkait.
+          */}
+        <Route path="*" element={<Navigate to='/login' replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
