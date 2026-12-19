@@ -15,6 +15,12 @@
     --color-secondary: #64748B;
     --color-btn-disabled: #E8EDF4;
     --color-gray-hover: #EFF6FF;
+    --color-success: #10B981;
+    --color-failed: #EF4444;
+    --color-state-pending: #E9EBED;
+    --color-state-weak: #FCC2B5;
+    --color-state-medium: #FFE373;
+    --color-state-strong: #00C950;
     --text-xs: 12px;
     --text-sm: 14px;
     --text-md: 18px;
@@ -24,4 +30,12 @@
     --leading-md: 26px;
     --tracking-wide: 0.5px;
     --font-sans: 'Inter', sans-serif;
+    --animate-toast: toast 3s ease-in-out forwards;
+
+    @keyframes toast {
+        0%   { opacity: 0; transform: translateY(1rem); }
+        10%  { opacity: 1; transform: translateY(0); }
+        90%  { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(1rem); }
+    }
 }
