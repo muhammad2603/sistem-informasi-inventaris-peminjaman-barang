@@ -2,16 +2,11 @@ import { useState } from "react"
 import CodeInput from "./CodeInput"
 import Button from "../../components/ui/Button"
 import { censorEmail } from "../../utils/string"
+import { useToast } from "../../components/ui/toast-context"
 
 type VerificationCodeStepProps = {
     email: string
     onSuccess: (resetToken: string) => void
-}
-
-type Toast = {
-    id: number
-    type: "success" | "error"
-    message: string
 }
 
 const CODE_LENGTH = 4
@@ -23,11 +18,7 @@ export default function VerificationCodeStep({ email, onSuccess }: VerificationC
 
     const isComplete = code.every(Boolean)
 
-    const [toast, setToast] = useState<Toast | null>(null)
-
-    function showToast(type: Toast['type'], message: string) {
-        setToast({ id: Date.now(), type, message })
-    }
+    const { showToast } = useToast()
 
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -99,20 +90,6 @@ export default function VerificationCodeStep({ email, onSuccess }: VerificationC
                     <button type="button" onClick={handleResend} className="font-semibold underline cursor-pointer disabled:cursor-not-allowed disabled:opacity-40">Kirim ulang</button>.
                 </p>
             </form>
-            {toast &&
-                <div
-                    key={toast.id}
-                    onAnimationEnd={() => setToast(null)}
-                    className={`notification-toast fixed bottom-3 left-1/2 -translate-x-1/2 animate-toast ${(toast.type === 'error') ? 'bg-failed' : 'bg-success'} rounded-md z-50`}
-                >
-                    <p
-                        role={(toast.type === 'error') ? 'alert' : 'status'}
-                        className="py-2.5 px-4 font-medium text-sm tracking-wide text-white"
-                    >
-                        {toast.message}
-                    </p>
-                </div>
-            }
         </>
     )
 }
