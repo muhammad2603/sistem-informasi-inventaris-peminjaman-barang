@@ -8,7 +8,7 @@ import SetNewPasswordStep from "./forgot-password/SetNewPasswordStep"
 const STEPS = ["Email", "Kode Verifikasi", "Reset Password"]
 
 export default function ForgotPasswordPage() {
-    const [step, setStep] = useState(3)
+    const [step, setStep] = useState(1)
     const [email, setEmail] = useState('')
     const [resetToken, setResetToken] = useState('')
 
