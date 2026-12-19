@@ -12,6 +12,10 @@ export default function EmailStep({ onSuccess }: EmailStepProps) {
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState('')
 
+    function handleBackToLoginPage() {
+        location.replace('/login')
+    }
+
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
         setError('')
@@ -61,7 +65,7 @@ export default function EmailStep({ onSuccess }: EmailStepProps) {
                 <Button type="submit" variant="primary" disabled={isLoading}>
                     {isLoading ? "Mengirim..." : "Reset Password"}
                 </Button>
-                <Button type="button" variant="secondary">Kembali ke Halaman Login</Button>
+                <Button type="button" variant="secondary" onClick={handleBackToLoginPage}>Kembali ke Halaman Login</Button>
             </div>
         </form>
     )
