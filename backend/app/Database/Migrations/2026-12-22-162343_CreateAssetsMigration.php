@@ -16,7 +16,7 @@ class CreateAssetsMigration extends Migration
                 "type"              => 'INT',
                 "constraint"        => 8,
                 "unsigned"          => true,
-                "increment"         => true,
+                "auto_increment"         => true,
             ],
             "code" => [
                 "type"              => 'VARCHAR',
