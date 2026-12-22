@@ -35,7 +35,13 @@ class CreateLoansMigration extends Migration
                 "constraint"        => 255,
                 "null"              => false,
             ],
-            'quantity INT(3) NOT NULL CHECK (quantity > 0)',
+            "quantity" => [
+                "type"              => 'INT',
+                "constraint"        => 3,
+                "unsigned"          => true,
+                "null"              => false,
+            ],
+            'CONSTRAINT chk_quantity CHECK (quantity > 0)',
             "loan_date" => [
                 "type"              => 'DATETIME',
                 "null"              => false,
