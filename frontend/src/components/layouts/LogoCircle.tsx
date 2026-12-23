@@ -16,44 +16,44 @@ export default function LogoCircle() {
                 <line x1="150.007" y1="227.627" x2="26.6667" y2="337.923" stroke="url(#paint7_linear_76_3534)" />
                 <defs>
                     <linearGradient id="paint0_linear_76_3534" x1="0" y1="189.5" x2="136" y2="189.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint1_linear_76_3534" x1="191.5" y1="0" x2="191.5" y2="136" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint2_linear_76_3534" x1="191.5" y1="382" x2="191.5" y2="246" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint3_linear_76_3534" x1="382" y1="189.5" x2="246" y2="189.5" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint4_linear_76_3534" x1="27.3333" y1="44.6273" x2="150.674" y2="154.923" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint5_linear_76_3534" x1="355.007" y1="44.6273" x2="231.667" y2="154.923" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint6_linear_76_3534" x1="354.007" y1="338.668" x2="230.667" y2="228.373" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                     <linearGradient id="paint7_linear_76_3534" x1="27.3333" y1="338.668" x2="150.674" y2="228.373" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C8C8C8" stop-opacity="0" />
-                        <stop offset="0.370192" stop-color="#C8C8C8" stop-opacity="0.3" />
-                        <stop offset="0.682692" stop-color="#C8C8C8" />
+                        <stop stopColor="#C8C8C8" stopOpacity="0" />
+                        <stop offset="0.370192" stopColor="#C8C8C8" stopOpacity="0.3" />
+                        <stop offset="0.682692" stopColor="#C8C8C8" />
                     </linearGradient>
                 </defs>
             </svg>
