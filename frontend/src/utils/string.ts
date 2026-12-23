@@ -1,3 +1,6 @@
+import { parse } from 'tldts'
+import validator from 'validator'
+
 /**
  * Sensor string
  *
@@ -45,4 +48,44 @@ export function censorEmail(email: string): string {
     const [identity, domain] = separateEmail
     const censoredEmail = censorString(identity)
     return censoredEmail + '@' + domain
+}
+
+/**
+ * Menghitung kemunculan karakter didalam string.
+ * 
+ * @param str - String sebagai wadah pencarian.
+ * @param find - Karakter yang akan dicari diwadah.
+ * @param caseSensitive - Apakah pencarian mode sensitif? Jika `true`, pencarian dipengaruhi huruf besar dan kecil.
+ * @returns Total karakter yang ditemukan didalam wadah string.
+ * 
+ * @example
+ * countCharacter("Hello, World!", "l", false)     // 3
+ * countCharacter("Hello, WorLd!", "l", true)      // 2
+ */
+export function countCharacter(str: string, find: string, caseSensitive: boolean = false): number {
+    let total: number = 0
+    for(const ch of str.split('')) {
+        const isMatch = caseSensitive ? (ch === find) : (ch.toLowerCase() === find.toLowerCase())
+        if(!isMatch) continue
+        total += 1
+    }
+    return total
+}
+
+/**
+ * Cek apakah email valid.
+ * 
+ * @param email - Email
+ * @returns `true` sebagai valid, `false` sebagai invalid.
+ */
+export function isValidEmail(email: string): boolean {
+    if(!validator.isEmail(email)) {
+        return false
+    }
+    const domainPart = email.split('@')[1]
+    const {domain, isIcann} = parse(domainPart)
+    if(!domain || !isIcann) {
+        return false
+    }
+    return true
 }
