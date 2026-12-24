@@ -8,12 +8,6 @@ import { isValidEmail } from "../utils/string"
 import { useAuth, type AuthUser } from "../features/auth/auth-context"
 import { useToast } from "../components/ui/toast-context"
 
-// TODO:
-/**
- * 1. Buat endpoint /api/me disisi back-end untuk mengambil kredensial login yang masih aktif.
- * 2. Buat state untuk input invalid: border dan text diisi dengan warna merah.
- */
-
 type LoginResponse = {
     status: string
     message: string
@@ -86,6 +80,7 @@ export default function LoginPage() {
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 placeholder='user@example.com'
+                                isError={username !== '' && usernameError !== ''}
                                 autoFocus={true}
                                 required
                             />
