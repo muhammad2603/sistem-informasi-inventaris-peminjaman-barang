@@ -3,6 +3,8 @@ import LoginPage from "./pages/LoginPage"
 import ForgotPasswordPage from "./pages/ForgotPasswordPage"
 import ToastProvider from "./components/ui/ToastProvider"
 import AuthProvider from "./features/auth/AuthProvider"
+import ProtectedRoute from "./components/ProtectedRoute"
+import GuestRoute from "./components/GuestRoute"
 
 function App() {
   return (
@@ -10,8 +12,13 @@ function App() {
       <ToastProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/lupa-password" element={<ForgotPasswordPage />} />
+            <Route element={<GuestRoute />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/lupa-password" element={<ForgotPasswordPage />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              {/* Dashboard Protected Route Pages */}
+            </Route>
             {/*
               Route dibawah digunakan untuk fallback jika url yang diakses pengguna tidak ditemukan.
               Browser otomatis akan dialihkan ke-url /login, jika halaman diroute / ada, sesuaikan route dibawah untuk mengarahkan ke view terkait.
@@ -20,7 +27,7 @@ function App() {
           </Routes>
         </BrowserRouter>
       </ToastProvider>
-    </AuthProvider>
+    </AuthProvider >
   )
 }
 
