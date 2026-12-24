@@ -2,14 +2,26 @@ import type { ComponentProps } from "react"
 
 type FormInputProps = ComponentProps<'input'> & {
     id: string
+    isError?: boolean
 }
 
-export default function FormInput({ id, ...rest }: FormInputProps) {
+export default function FormInput({
+    id,
+    isError = false,
+    type,
+    placeholder,
+    className = '',
+    ...rest
+}: FormInputProps) {
     return (
         <input
             id={id}
-            placeholder={(rest.type === 'password') ? '••••••••' : rest.placeholder}
-            className="px-3.5 h-11 text-primary border border-solid border-gray-50 rounded-lg outline-none focus:border-blue-100"
+            type={type}
+            placeholder={type === 'password' ? '••••••••' : placeholder}
+            aria-invalid={isError || undefined}
+            className={`px-3.5 h-11 border border-solid rounded-lg outline-none focus:border-blue-100
+                ${isError ? 'text-red-500 border-red-500' : 'text-primary border-gray-50'}
+                ${className}`}
             {...rest}
         />
     )
