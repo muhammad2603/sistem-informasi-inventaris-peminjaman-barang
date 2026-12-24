@@ -7,6 +7,25 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthController extends BaseController
 {
+    /**
+     * Mengambil info user yang ter-autentikasi.
+     * 
+     * @param \CodeIgniter\Shield\Entities\User $user Entitas user
+     */
+    private function getUsernameInfos($user)
+    {
+        return [
+            "id"        => $user->id,
+            "username"  => $user->username,
+            "email"     => $user->email,
+        ];
+    }
+
+    /**
+     * Menangani proses percobaan login.
+     * 
+     * POST /api/login
+     */
     public function loginAttempt(): ResponseInterface
     {
         $json = $this->request->getJSON(true);
@@ -37,11 +56,25 @@ class AuthController extends BaseController
         return $this->response->setJSON([
             "status"    => 'success',
             "message"   => 'Login berhasil',
-            "user"      => [
-                "id"        => $user->id,
-                "username"  => $user->username,
-                "email"     => $user->email,
-            ]
+            "user"      => $this->getUsernameInfos($user),
         ]);
+    }
+
+    /**
+     * Mengambil informasi user yang ter-autentikasi saat ini.
+     * 
+     * GET /api/me
+     */
+    public function currentlyAuthenticated()
+    {
+        $user = auth()->user();
+        if (is_null($user)) {
+            return $this->response->setStatusCode(401)->setJSON([
+                "status"    => 'error',
+                "err_code"  => 'NOT_AUTHENTICATED',
+                "message"   => 'Sesi login tidak valid atau telah kedaluwarsa',
+            ]);
+        }
+        return $this->response->setJSON($this->getUsernameInfos($user));
     }
 }
